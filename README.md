@@ -103,12 +103,27 @@ uv run python -m tgbot.tools.import_questions [файл.json ...]
 сервере убрать. Наружу — только SSH.
 
 ```bash
+git clone <репозиторий> edu-bot && cd edu-bot
+bash scripts/setup_server.sh   # проверит docker, создаст .env с паролями
+nano .env                      # BOT_TOKEN и OWNER_ID
 docker compose up -d --build
-docker compose logs -f bot
+docker compose logs -f --tail=50 bot
 ```
 
+Скрипт заодно проверяет `api.telegram.org`: если с сервера он не открывается,
+бот работать не будет, и это видно сразу, а не после сборки.
+
+Контейнер сам применяет миграции перед запуском. Данные лежат в томе
+`pg-data`, `docker compose down` их не удаляет.
+
 Бэкап — `scripts/backup.sh` по cron раз в сутки, копию уносить с сервера
-(`rclone`, `scp`). Восстановление: `gunzip -c db-*.sql.gz | docker compose exec -T db psql -U $DB_USER -d $DB_NAME`.
+(`rclone`, `scp`):
+
+```cron
+0 4 * * * cd /root/edu-bot && ./scripts/backup.sh >> /var/log/edu-bot-backup.log 2>&1
+```
+
+Восстановление: `gunzip -c db-*.sql.gz | docker compose exec -T db psql -U $DB_USER -d $DB_NAME`.
 
 Напоминания: бот сам считает время до 19:00 по Москве и пишет тем, кто сегодня
 не отвечал. Если ученик заблокировал бота, ставится `bot_blocked_at` и
