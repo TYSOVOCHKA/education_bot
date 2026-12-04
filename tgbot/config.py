@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -29,6 +29,23 @@ class TgBot(BaseEnv):
     @property
     def token(self) -> str:
         return self.bot_token.get_secret_value()
+
+    @field_validator("proxy_url")
+    @classmethod
+    def normalize_proxy(cls, value: str | None) -> str | None:
+        """`127.0.0.1:1443` тоже принимаем: без схемы aiogram падает.
+
+        Домашний прокси обычно HTTP, поэтому схему по умолчанию ставим http.
+        Для socks5 писать явно: `socks5://127.0.0.1:1080`.
+        """
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if "://" not in cleaned:
+            return f"http://{cleaned}"
+        return cleaned
 
 
 class DbConfig(BaseEnv):

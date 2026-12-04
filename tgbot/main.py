@@ -8,6 +8,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.enums import ParseMode
+from aiogram.exceptions import TelegramUnauthorizedError
 from aiogram.fsm.storage.memory import MemoryStorage
 from redis.asyncio import Redis
 
@@ -46,6 +47,27 @@ def build_dispatcher(config: Config, session_factory, redis: Redis) -> Dispatche
     return dp
 
 
+async def check_telegram(bot: Bot, proxy: str | None) -> None:
+    """Ранняя проверка связи: без неё падение настройки выглядит как трейсбек."""
+    try:
+        me = await bot.get_me(request_timeout=15)
+    except TelegramUnauthorizedError:
+        log.error("Telegram не принял BOT_TOKEN. Проверь токен в .env")
+        raise SystemExit(3) from None
+    except Exception as error:  # сеть, прокси, TLS
+        log.error(
+            "Не удалось подключиться к Telegram: %s: %s\n"
+            "Прокси из .env: %s\n"
+            "Проверь VPN и PROXY_URL (http:// или socks5://). Диагностика: "
+            "uv run python scripts/check_telegram.py",
+            type(error).__name__,
+            error,
+            proxy or "не задан",
+        )
+        raise SystemExit(2) from None
+    log.info("подключение к Telegram: @%s", me.username)
+
+
 async def run() -> None:
     config = load_config()
     logging.basicConfig(
@@ -71,6 +93,7 @@ async def run() -> None:
     reminders = asyncio.create_task(reminder_loop(bot, session_factory))
 
     try:
+        await check_telegram(bot, config.tg_bot.proxy_url)
         await bot.delete_webhook(drop_pending_updates=True)
         await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
     finally:
