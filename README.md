@@ -1,0 +1,102 @@
+# edu-bot
+
+Telegram-бот для учеников школы: тест уровня, ежедневные вопросы по Python и C#,
+интервальное повторение, баллы и обмен баллов на услуги преподавателя.
+
+Правила и схема — в [docs/SPEC.md](docs/SPEC.md). Спорные места и принятые
+решения — в [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Стек
+
+Python 3.11, aiogram 3, PostgreSQL 17, SQLAlchemy 2 (async), Alembic, Redis 7,
+Docker Compose, uv.
+
+## Быстрый старт
+
+```bash
+# 1. Зависимости
+uv sync
+
+# 2. Секреты: BOT_TOKEN от @BotFather, OWNER_ID — свой Telegram ID
+cp .env.example .env        # на Windows: copy .env.example .env
+
+# 3. База и Redis
+docker compose up -d db redis
+
+# 4. Схема
+uv run alembic upgrade head
+
+# 5. Банк вопросов (40 Python + 30 C# из tgbot/data/questions)
+uv run python -m tgbot.tools.import_questions
+
+# 6. Бот
+uv run python -m tgbot
+```
+
+На Windows порт Postgres на хосте — `55432` (в `.env` уже так), потому что
+локальный `5432` бывает занят. Внутри Docker бот ходит на `db:5432`, это
+прописано в `docker-compose.yml`.
+
+Прокси `PROXY_URL` нужен только дома; на сервере оставить пустым.
+
+## Первый запуск
+
+1. Владелец создаётся автоматически из `OWNER_ID` при старте бота.
+2. `/admin` → «Приглашения» → «Новый ученик»: бот выдаёт ссылку
+   `https://t.me/<bot>?start=<код>`, она живёт 7 дней.
+3. Ученик переходит по ссылке, выбирает язык и проходит тест уровня.
+4. `/admin` → «Услуги»: добавить услугу и цену в баллах.
+
+## Как это устроено
+
+| Слой | Где | Что делает |
+|---|---|---|
+| Транспорт | `tgbot/handlers/` | принимает обновления и показывает экраны |
+| Правила продукта | `tgbot/services/` | доступ, выдача вопросов, ответ, баллы, заявки |
+| Запросы | `tgbot/repositories/` | SQL через SQLAlchemy |
+| Чистые функции | `tgbot/rules/` | день по Москве, стрик, повторения, уровень, тест |
+| Модель | `tgbot/db/models.py`, `tgbot/db/enums.py` | 14 таблиц из SPEC |
+
+Middleware по порядку: антиспам на Redis → загрузка пользователя и проверка
+доступа → сессия базы.
+
+Правила, которые держит база: один открытый вопрос на ученика, дневной лимит
+через уникальный индекс слотов, один верный вариант, владелец один,
+один незаконченный тест уровня.
+
+## Команды
+
+```bash
+uv run pytest                 # 66 тестов: правила и живые сценарии на Postgres
+uv run ruff check .           # линтер
+uv run alembic upgrade head   # схема
+uv run alembic downgrade base # откат (enum-типы удаляются вручную)
+uv run python -m tgbot.tools.import_questions [файл.json ...]
+```
+
+Импорт вопросов обновляет записи по `external_key`, не создавая дубликатов и не
+теряя историю ответов. Ошибки валидации собираются и показываются списком.
+
+## Развёртывание
+
+Один VPS, 2 ГБ RAM лучше 1 ГБ (на 1 ГБ обязателен swap). Порты Postgres и Redis
+наружу не открывать: строку `ports` у `db` и `redis` в `docker-compose.yml` на
+сервере убрать. Наружу — только SSH.
+
+```bash
+docker compose up -d --build
+docker compose logs -f bot
+```
+
+Бэкап — `scripts/backup.sh` по cron раз в сутки, копию уносить с сервера
+(`rclone`, `scp`). Восстановление: `gunzip -c db-*.sql.gz | docker compose exec -T db psql -U $DB_USER -d $DB_NAME`.
+
+Напоминания: бот сам считает время до 19:00 по Москве и пишет тем, кто сегодня
+не отвечал. Если ученик заблокировал бота, ставится `bot_blocked_at` и
+напоминания прекращаются.
+
+## Что дальше
+
+Этапы 2–9 из SPEC закрыты. Осталось: `downgrade` проверить на сервере,
+перенести банк вопросов преподавателя в `tgbot/data/questions/`, при
+необходимости — веб-админка вместо Telegram.

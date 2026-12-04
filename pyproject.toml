@@ -1,0 +1,43 @@
+[project]
+name = "edu-bot"
+version = "0.1.0"
+description = "Telegram-бот для учеников школы: ежедневные вопросы, баллы, заявки"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "aiogram>=3.15,<4",
+    "alembic>=1.14,<2",
+    "asyncpg>=0.30,<1",
+    "pydantic-settings>=2.6,<3",
+    "redis>=5.2,<6",
+    "sqlalchemy[asyncio]>=2.0.36,<2.1",
+    "tzdata>=2024.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.24,<1",
+    "ruff>=0.8,<1",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "B008", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tgbot/db/models.py" = ["RUF012", "B008"]

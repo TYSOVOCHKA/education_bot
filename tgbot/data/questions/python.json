@@ -1,0 +1,565 @@
+{
+  "language": "python",
+  "questions": [
+    {
+      "external_key": "py-01-01",
+      "difficulty": 1,
+      "topic": "Переменные и вывод",
+      "text": "Что выведет этот код?",
+      "code": "x = 2\ny = 3\nprint(x + y)",
+      "explanation": "Оператор + складывает числа, поэтому print выведет 5. Типичная ошибка — ждать склейки в строку «23».",
+      "options": [
+        {"text": "5", "is_correct": true},
+        {"text": "23", "is_correct": false},
+        {"text": "6", "is_correct": false},
+        {"text": "x + y", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-01-02",
+      "difficulty": 1,
+      "topic": "Переменные и вывод",
+      "text": "Ты выполняешь name = input() и вводишь с клавиатуры 12. Что хранится в переменной name?",
+      "code": null,
+      "explanation": "input() всегда возвращает строку, даже если введены только цифры. Чтобы получить число, нужно явно вызвать int().",
+      "options": [
+        {"text": "Строка '12'", "is_correct": true},
+        {"text": "Целое число 12", "is_correct": false},
+        {"text": "Число с плавающей точкой 12.0", "is_correct": false},
+        {"text": "Список [12]", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-01-03",
+      "difficulty": 1,
+      "topic": "Переменные и вывод",
+      "text": "Что выведет этот код?",
+      "code": "print(\"2\" + \"3\")",
+      "explanation": "Плюс для строк означает склейку, поэтому получается строка «23», а не число 5. Для сложения числа нужно привести к int().",
+      "options": [
+        {"text": "23", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "6", "is_correct": false},
+        {"text": "Ошибка TypeError", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-01-04",
+      "difficulty": 1,
+      "topic": "Переменные и вывод",
+      "text": "Что выведет этот код?",
+      "code": "a = 7\nb = 2\nprint(a / b)",
+      "explanation": "Оператор / всегда возвращает число с плавающей точкой, поэтому 7 / 2 даёт 3.5. Целую часть без остатка даёт //.",
+      "options": [
+        {"text": "3.5", "is_correct": true},
+        {"text": "3", "is_correct": false},
+        {"text": "4", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-02-01",
+      "difficulty": 2,
+      "topic": "Условия и строки",
+      "text": "Что выведет этот код?",
+      "code": "x = 7\nif x > 10:\n    print(\"много\")\nelif x > 5:\n    print(\"средне\")\nelse:\n    print(\"мало\")",
+      "explanation": "Первое условие ложно, а второе истинно, поэтому срабатывает ветка elif. Ветка else выполняется только когда не подошла ни одна предыдущая.",
+      "options": [
+        {"text": "средне", "is_correct": true},
+        {"text": "много", "is_correct": false},
+        {"text": "мало", "is_correct": false},
+        {"text": "Ничего не выведет", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-02-02",
+      "difficulty": 2,
+      "topic": "Условия и строки",
+      "text": "Что выведет этот код?",
+      "code": "a = 4\nb = 9\nprint(a > 3 and b < 8)",
+      "explanation": "Слева условие 4 > 3 истинно, справа 9 < 8 ложно, а and требует истинности обеих частей, поэтому результат False.",
+      "options": [
+        {"text": "False", "is_correct": true},
+        {"text": "True", "is_correct": false},
+        {"text": "9", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-02-03",
+      "difficulty": 2,
+      "topic": "Условия и строки",
+      "text": "Что выведет этот код?",
+      "code": "s = \"Привет\"\nprint(len(s))",
+      "explanation": "len() считает все символы строки, поэтому в слове «Привет» их 6. Пробелы и знаки препинания тоже считаются, если они есть.",
+      "options": [
+        {"text": "6", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "7", "is_correct": false},
+        {"text": "Привет", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-02-04",
+      "difficulty": 2,
+      "topic": "Условия и строки",
+      "text": "Что выведет этот код?",
+      "code": "print(not (3 > 5) or 2 == 2)",
+      "explanation": "not превращает False в True, поэтому всё выражение истинно ещё до проверки второй части. Частая ошибка — применить not только к числу 3.",
+      "options": [
+        {"text": "True", "is_correct": true},
+        {"text": "False", "is_correct": false},
+        {"text": "2", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-03-01",
+      "difficulty": 3,
+      "topic": "Циклы и индексация",
+      "text": "Что выведет этот код?",
+      "code": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
+      "explanation": "range(1, 5) даёт 1, 2, 3 и 4 — правая граница не включается. Сумма этих чисел равна 10, а не 15.",
+      "options": [
+        {"text": "10", "is_correct": true},
+        {"text": "15", "is_correct": false},
+        {"text": "4", "is_correct": false},
+        {"text": "5", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-03-02",
+      "difficulty": 3,
+      "topic": "Циклы и индексация",
+      "text": "Что выведет этот код?",
+      "code": "i = 0\nwhile i < 3:\n    i += 1\nprint(i)",
+      "explanation": "Цикл идёт, пока i меньше 3; на третьем шаге i становится 3, условие становится ложным, и print выводит 3.",
+      "options": [
+        {"text": "3", "is_correct": true},
+        {"text": "2", "is_correct": false},
+        {"text": "4", "is_correct": false},
+        {"text": "Бесконечный цикл", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-03-03",
+      "difficulty": 3,
+      "topic": "Циклы и индексация",
+      "text": "Что выведет этот код?",
+      "code": "for i in range(10):\n    if i == 3:\n        break\nprint(i)",
+      "explanation": "break прерывает цикл сразу, поэтому i остаётся равным 3. Без break цикл дошёл бы до 9.",
+      "options": [
+        {"text": "3", "is_correct": true},
+        {"text": "2", "is_correct": false},
+        {"text": "9", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-03-04",
+      "difficulty": 3,
+      "topic": "Циклы и индексация",
+      "text": "Что выведет этот код?",
+      "code": "s = \"python\"\nprint(s[0] + s[-1])",
+      "explanation": "s[0] — первый символ p, s[-1] — последний n, сложение строк склеивает их в pn. Индексация с нуля часто сбивает новичков.",
+      "options": [
+        {"text": "pn", "is_correct": true},
+        {"text": "py", "is_correct": false},
+        {"text": "no", "is_correct": false},
+        {"text": "pyt", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-04-01",
+      "difficulty": 4,
+      "topic": "Списки и методы строк",
+      "text": "Что выведет этот код?",
+      "code": "nums = [1, 2]\nnums.append(3)\nprint(len(nums))",
+      "explanation": "append добавляет один элемент в конец, поэтому длина списка становится 3. append не заменяет последний элемент.",
+      "options": [
+        {"text": "3", "is_correct": true},
+        {"text": "2", "is_correct": false},
+        {"text": "5", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-04-02",
+      "difficulty": 4,
+      "topic": "Списки и методы строк",
+      "text": "Что выведет этот код?",
+      "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:3])",
+      "explanation": "Срез берёт элементы с индекса 1 включительно до индекса 3 не включая, то есть 20 и 30. Ошибка — включить в результат элемент с индексом 3.",
+      "options": [
+        {"text": "[20, 30]", "is_correct": true},
+        {"text": "[10, 20]", "is_correct": false},
+        {"text": "[20, 30, 40]", "is_correct": false},
+        {"text": "[10, 20, 30]", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-04-03",
+      "difficulty": 4,
+      "topic": "Списки и методы строк",
+      "text": "Что выведет этот код?",
+      "code": "nums = [5, 2, 9]\nprint(sum(nums) - max(nums))",
+      "explanation": "sum даёт 16, max — 9, разность равна 7. Частая ошибка — считать, что max всегда возвращает последний элемент списка.",
+      "options": [
+        {"text": "7", "is_correct": true},
+        {"text": "11", "is_correct": false},
+        {"text": "16", "is_correct": false},
+        {"text": "2", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-04-04",
+      "difficulty": 4,
+      "topic": "Списки и методы строк",
+      "text": "Что выведет этот код?",
+      "code": "s = \"a,b,c\"\nparts = s.split(\",\")\nprint(len(parts))",
+      "explanation": "split режет строку по каждому разделителю, поэтому частей на одну больше, чем запятых: 3, а не 2.",
+      "options": [
+        {"text": "3", "is_correct": true},
+        {"text": "2", "is_correct": false},
+        {"text": "5", "is_correct": false},
+        {"text": "6", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-05-01",
+      "difficulty": 5,
+      "topic": "Словари и кортежи",
+      "text": "Что выведет этот код?",
+      "code": "person = {\"name\": \"Аня\", \"age\": 15}\nprint(person[\"age\"])",
+      "explanation": "В квадратных скобках указывают ключ, а не номер по порядку, поэтому возвращается 15. Строка «age» вывелась бы только при print ключа.",
+      "options": [
+        {"text": "15", "is_correct": true},
+        {"text": "age", "is_correct": false},
+        {"text": "Аня", "is_correct": false},
+        {"text": "Ошибка KeyError", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-05-02",
+      "difficulty": 5,
+      "topic": "Словари и кортежи",
+      "text": "Что выведет этот код?",
+      "code": "d = {\"a\": 1, \"b\": 2}\nprint(list(d.values()))",
+      "explanation": "values() возвращает значения, а не ключи, а list собирает их в список [1, 2]. Сумму словарь сам не считает.",
+      "options": [
+        {"text": "[1, 2]", "is_correct": true},
+        {"text": "['a', 'b']", "is_correct": false},
+        {"text": "[('a', 1), ('b', 2)]", "is_correct": false},
+        {"text": "3", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-05-03",
+      "difficulty": 5,
+      "topic": "Словари и кортежи",
+      "text": "Что выведет этот код?",
+      "code": "data = {\"user\": {\"age\": 14, \"city\": \"Омск\"}}\nprint(data[\"user\"][\"city\"])",
+      "explanation": "Сначала по ключу user достаётся вложенный словарь, затем из него берётся значение по ключу city. Обращаться к city напрямую из внешнего словаря нельзя.",
+      "options": [
+        {"text": "Омск", "is_correct": true},
+        {"text": "14", "is_correct": false},
+        {"text": "user", "is_correct": false},
+        {"text": "Ошибка KeyError", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-05-04",
+      "difficulty": 5,
+      "topic": "Словари и кортежи",
+      "text": "Что выведет этот код?",
+      "code": "point = (3, 5)\nx, y = point\nprint(y - x)",
+      "explanation": "Кортеж распаковывается по порядку: x получает 3, y получает 5, поэтому разность равна 2. При другой распаковке значения поменяются местами.",
+      "options": [
+        {"text": "2", "is_correct": true},
+        {"text": "8", "is_correct": false},
+        {"text": "15", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-06-01",
+      "difficulty": 6,
+      "topic": "Функции",
+      "text": "Что выведет этот код?",
+      "code": "def double(x):\n    return x * 2\n\nprint(double(3) + 1)",
+      "explanation": "Функция возвращает 6, к результату прибавляется 1. Без return функция вернула бы None и сложение вызвало бы ошибку.",
+      "options": [
+        {"text": "7", "is_correct": true},
+        {"text": "6", "is_correct": false},
+        {"text": "33", "is_correct": false},
+        {"text": "None", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-06-02",
+      "difficulty": 6,
+      "topic": "Функции",
+      "text": "Что выведет этот код?",
+      "code": "def greet(name, greeting=\"Привет\"):\n    return greeting + \", \" + name\n\nprint(greet(\"Ира\"))",
+      "explanation": "Второй аргумент не передан, поэтому берётся значение по умолчанию «Привет». Порядок слов задан телом функции, а не вызовом.",
+      "options": [
+        {"text": "Привет, Ира", "is_correct": true},
+        {"text": "Ира, Привет", "is_correct": false},
+        {"text": "Привет, name", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-06-03",
+      "difficulty": 6,
+      "topic": "Функции",
+      "text": "Что выведет этот код?",
+      "code": "x = 10\n\ndef f():\n    x = 5\n    return x\n\nprint(f(), x)",
+      "explanation": "Присваивание x = 5 внутри функции создаёт локальную переменную, глобальная x остаётся 10. Без присваивания функция читала бы глобальную.",
+      "options": [
+        {"text": "5 10", "is_correct": true},
+        {"text": "10 10", "is_correct": false},
+        {"text": "5 5", "is_correct": false},
+        {"text": "10 5", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-06-04",
+      "difficulty": 6,
+      "topic": "Функции",
+      "text": "Что выведет этот код?",
+      "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(4))",
+      "explanation": "Вызовы перемножают 4, 3, 2 и 1, а базовый случай при n == 1 останавливает рекурсию. Без базового случая было бы переполнение стека.",
+      "options": [
+        {"text": "24", "is_correct": true},
+        {"text": "10", "is_correct": false},
+        {"text": "4", "is_correct": false},
+        {"text": "Ошибка рекурсии", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-07-01",
+      "difficulty": 7,
+      "topic": "Классы",
+      "text": "Что выведет этот код?",
+      "code": "class Cat:\n    def __init__(self, name):\n        self.name = name\n\nc = Cat(\"Мурка\")\nprint(c.name)",
+      "explanation": "__init__ вызывается при создании объекта и сохраняет переданное имя в атрибут name. Без self атрибут не принадлежал бы объекту.",
+      "options": [
+        {"text": "Мурка", "is_correct": true},
+        {"text": "name", "is_correct": false},
+        {"text": "Cat", "is_correct": false},
+        {"text": "None", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-07-02",
+      "difficulty": 7,
+      "topic": "Классы",
+      "text": "Что выведет этот код?",
+      "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n\n    def inc(self):\n        self.n += 1\n\nc = Counter()\nc.inc()\nc.inc()\nprint(c.n)",
+      "explanation": "Каждый вызов inc увеличивает атрибут объекта на 1, два вызова дают 2. Значение хранится в self, поэтому не сбрасывается между вызовами.",
+      "options": [
+        {"text": "2", "is_correct": true},
+        {"text": "0", "is_correct": false},
+        {"text": "1", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-07-03",
+      "difficulty": 7,
+      "topic": "Классы",
+      "text": "Что выведет этот код?",
+      "code": "class Animal:\n    def sound(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def sound(self):\n        return \"Гав\"\n\nprint(Dog().sound())",
+      "explanation": "Dog переопределяет метод sound, поэтому вызывается версия подкласса. Метод родителя сработал бы, только если бы в Dog его не было.",
+      "options": [
+        {"text": "Гав", "is_correct": true},
+        {"text": "...", "is_correct": false},
+        {"text": "Animal", "is_correct": false},
+        {"text": "Ошибка AttributeError", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-07-04",
+      "difficulty": 7,
+      "topic": "Классы",
+      "text": "Что произойдёт при выполнении print(p.x)?",
+      "code": "class Point:\n    def __init__(self, x):\n        x = x\n\np = Point(5)\nprint(p.x)",
+      "explanation": "Без self.x = x значение остаётся в локальной переменной и никуда не сохраняется, поэтому у объекта нет атрибута x и возникает AttributeError.",
+      "options": [
+        {"text": "Ошибка AttributeError", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "None", "is_correct": false},
+        {"text": "0", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-08-01",
+      "difficulty": 8,
+      "topic": "Исключения, генераторы, импорт",
+      "text": "Что выведет этот код?",
+      "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"делить нельзя\")",
+      "explanation": "Деление на ноль выбрасывает ZeroDivisionError, управление переходит в except, а print внутри try не выполняется. Поэтому выводится только сообщение.",
+      "options": [
+        {"text": "делить нельзя", "is_correct": true},
+        {"text": "0", "is_correct": false},
+        {"text": "10 / 0", "is_correct": false},
+        {"text": "Ошибка ZeroDivisionError", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-08-02",
+      "difficulty": 8,
+      "topic": "Исключения, генераторы, импорт",
+      "text": "Что выведет этот код?",
+      "code": "nums = [1, 2, 3, 4]\nprint([n * n for n in nums if n % 2 == 0])",
+      "explanation": "Условие if оставляет только чётные 2 и 4, и каждое возводится в квадрат. Квадраты нечётных в результат не попадают.",
+      "options": [
+        {"text": "[4, 16]", "is_correct": true},
+        {"text": "[1, 4, 9, 16]", "is_correct": false},
+        {"text": "[2, 4]", "is_correct": false},
+        {"text": "[4, 6]", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-08-03",
+      "difficulty": 8,
+      "topic": "Исключения, генераторы, импорт",
+      "text": "Что выведет этот код?",
+      "code": "def gen():\n    yield 1\n    yield 2\n\nprint(list(gen()))",
+      "explanation": "Функция с yield возвращает генератор, а list забирает из него все значения по очереди. Просто print(gen()) показал бы объект генератора, а не числа.",
+      "options": [
+        {"text": "[1, 2]", "is_correct": true},
+        {"text": "1", "is_correct": false},
+        {"text": "[1]", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-08-04",
+      "difficulty": 8,
+      "topic": "Исключения, генераторы, импорт",
+      "text": "Что выведет этот код?",
+      "code": "import math\nprint(math.floor(3.7))",
+      "explanation": "floor округляет вниз до ближайшего целого, поэтому 3.7 превращается в 3, а не в 4. Для округления к ближайшему есть round.",
+      "options": [
+        {"text": "3", "is_correct": true},
+        {"text": "4", "is_correct": false},
+        {"text": "3.7", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-09-01",
+      "difficulty": 9,
+      "topic": "Декораторы и ловушки",
+      "text": "Что выведет последний print?",
+      "code": "def add(x, acc=[]):\n    acc.append(x)\n    return acc\n\nprint(add(1))\nprint(add(2))",
+      "explanation": "Список по умолчанию создаётся один раз при определении функции, поэтому второй вызов дописывает в тот же список. Исправление — acc=None и создание списка внутри функции.",
+      "options": [
+        {"text": "[1, 2]", "is_correct": true},
+        {"text": "[2]", "is_correct": false},
+        {"text": "[1]", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-09-02",
+      "difficulty": 9,
+      "topic": "Декораторы и ловушки",
+      "text": "Что выведет этот код?",
+      "code": "words = [\"мама\", \"я\", \"дом\"]\nprint(sorted(words, key=len))",
+      "explanation": "key=len сравнивает длины: 1, 3 и 4, поэтому короткое слово идёт первым. Без key строки сортировались бы по алфавиту.",
+      "options": [
+        {"text": "['я', 'дом', 'мама']", "is_correct": true},
+        {"text": "['мама', 'дом', 'я']", "is_correct": false},
+        {"text": "['дом', 'я', 'мама']", "is_correct": false},
+        {"text": "['я', 'мама', 'дом']", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-09-03",
+      "difficulty": 9,
+      "topic": "Декораторы и ловушки",
+      "text": "В каком порядке появятся строки при вызове hello()?",
+      "code": "def deco(f):\n    def wrapper():\n        print(\"до\")\n        f()\n        print(\"после\")\n    return wrapper\n\n@deco\ndef hello():\n    print(\"привет\")\n\nhello()",
+      "explanation": "Декоратор подменяет функцию обёрткой: сначала печатается «до», затем вызывается исходная hello, и только потом печатается «после».",
+      "options": [
+        {"text": "до, привет, после", "is_correct": true},
+        {"text": "привет, до, после", "is_correct": false},
+        {"text": "привет, после, до", "is_correct": false},
+        {"text": "до, после, привет", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-09-04",
+      "difficulty": 9,
+      "topic": "Декораторы и ловушки",
+      "text": "Что гарантирует with в этом фрагменте?",
+      "code": "with open(\"data.txt\") as f:\n    text = f.read()",
+      "explanation": "Менеджер контекста закрывает файл при любом выходе из блока, включая исключение. read() возвращает одну строку, а не список строк.",
+      "options": [
+        {"text": "Файл закроется, даже если внутри блока произойдёт ошибка", "is_correct": true},
+        {"text": "Файл будет читаться построчно", "is_correct": false},
+        {"text": "f.read() вернёт список строк", "is_correct": false},
+        {"text": "Файл удалится после выхода из блока", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-10-01",
+      "difficulty": 10,
+      "topic": "Продвинутые темы",
+      "text": "Что выведет этот код?",
+      "code": "functions = []\nfor i in range(3):\n    functions.append(lambda: i)\n\nprint([f() for f in functions])",
+      "explanation": "Lambda запоминает переменную i, а не её значение в момент создания. К моменту вызова цикл уже закончился, и i равно 2.",
+      "options": [
+        {"text": "[2, 2, 2]", "is_correct": true},
+        {"text": "[0, 1, 2]", "is_correct": false},
+        {"text": "[0, 0, 0]", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-10-02",
+      "difficulty": 10,
+      "topic": "Продвинутые темы",
+      "text": "Что выведет этот код?",
+      "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+      "explanation": "b = a не копирует список, а даёт второе имя тому же объекту, поэтому изменение видно и через a. Копию создаёт a.copy().",
+      "options": [
+        {"text": "[1, 2, 3]", "is_correct": true},
+        {"text": "[1, 2]", "is_correct": false},
+        {"text": "[3]", "is_correct": false},
+        {"text": "Ошибка", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-10-03",
+      "difficulty": 10,
+      "topic": "Продвинутые темы",
+      "text": "Что выведет этот код, несмотря на аннотации типов?",
+      "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(\"2\", \"3\"))",
+      "explanation": "Аннотации — подсказки для человека и инструментов, во время выполнения они не проверяются. Строки складываются в «23», а не в 5.",
+      "options": [
+        {"text": "23", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "Ошибка TypeError", "is_correct": false},
+        {"text": "None", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "py-10-04",
+      "difficulty": 10,
+      "topic": "Продвинутые темы",
+      "text": "Для чего нужен GIL в CPython?",
+      "code": null,
+      "explanation": "Из-за GIL потоки выполняют байт-код по очереди, поэтому для вычислений берут процессы. GIL при этом не делает общие данные потокобезопасными.",
+      "options": [
+        {"text": "Он не даёт нескольким потокам одновременно выполнять байт-код Python", "is_correct": true},
+        {"text": "Он ускоряет арифметические операции в потоках", "is_correct": false},
+        {"text": "Он запрещает создавать больше одного процесса", "is_correct": false},
+        {"text": "Он автоматически блокирует общий список при записи", "is_correct": false}
+      ]
+    }
+  ]
+}

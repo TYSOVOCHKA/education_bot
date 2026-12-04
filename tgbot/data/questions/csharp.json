@@ -1,0 +1,424 @@
+{
+  "language": "csharp",
+  "questions": [
+    {
+      "external_key": "cs-01-01",
+      "difficulty": 1,
+      "topic": "Типы и вывод",
+      "text": "Что выведет этот код?",
+      "code": "int a = 7;\nint b = 2;\nConsole.WriteLine(a / b);",
+      "explanation": "Оба операнда — int, поэтому / выполняет целочисленное деление и отбрасывает дробную часть: 7 / 2 = 3. Типичная ошибка — ждать 3,5, как при делении double.",
+      "options": [
+        {"text": "3", "is_correct": true},
+        {"text": "3,5", "is_correct": false},
+        {"text": "4", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-01-02",
+      "difficulty": 1,
+      "topic": "Строки и числа",
+      "text": "Что выведет этот код?",
+      "code": "Console.WriteLine(\"5\" + 5);",
+      "explanation": "Слева строка, поэтому + выполняет конкатенацию и число 5 превращается в текст: получается 55. Ошибка — думать, что строка и число сложатся арифметически.",
+      "options": [
+        {"text": "10", "is_correct": false},
+        {"text": "55", "is_correct": true},
+        {"text": "5 + 5", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-01-03",
+      "difficulty": 1,
+      "topic": "var и типы",
+      "text": "Что произойдёт при компиляции этого кода?",
+      "code": "var x = 5;\nx = \"текст\";\nConsole.WriteLine(x);",
+      "explanation": "var — не «любой тип»: компилятор выводит int из значения 5, и дальше тип фиксирован, поэтому строку в него записать нельзя. Ошибка — считать var динамическим типом.",
+      "options": [
+        {"text": "Код скомпилируется, и x станет строкой", "is_correct": false},
+        {"text": "Ошибка времени выполнения при присваивании", "is_correct": false},
+        {"text": "Ошибка компиляции: var вывел тип int, а строку в int записать нельзя", "is_correct": true}
+      ]
+    },
+    {
+      "external_key": "cs-02-01",
+      "difficulty": 2,
+      "topic": "Условия",
+      "text": "Что выведет этот код?",
+      "code": "int age = 16;\nif (age >= 12 && age <= 18)\n    Console.WriteLine(\"школьник\");\nelse\n    Console.WriteLine(\"не школьник\");",
+      "explanation": "Условие age >= 12 && age <= 18 для 16 истинно, поэтому выполняется ветка if. Ошибка — путать && (нужны оба условия) с || (достаточно одного).",
+      "options": [
+        {"text": "школьник", "is_correct": true},
+        {"text": "не школьник", "is_correct": false},
+        {"text": "Ничего не выведет", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-02-02",
+      "difficulty": 2,
+      "topic": "switch",
+      "text": "Что выведет этот код?",
+      "code": "int n = 2;\nswitch (n)\n{\n    case 1: Console.WriteLine(\"один\"); break;\n    case 2: Console.WriteLine(\"два\"); break;\n    default: Console.WriteLine(\"другое\"); break;\n}",
+      "explanation": "switch выбирает ветку по значению n = 2, поэтому срабатывает case 2. Если забыть break, выполнение провалится в следующие ветки — типичная ошибка.",
+      "options": [
+        {"text": "один", "is_correct": false},
+        {"text": "два", "is_correct": true},
+        {"text": "другое", "is_correct": false},
+        {"text": "два и другое", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-02-03",
+      "difficulty": 2,
+      "topic": "Интерполяция строк",
+      "text": "Что выведет этот код?",
+      "code": "int a = 2;\nint b = 3;\nConsole.WriteLine($\"Сумма: {a + b}\");",
+      "explanation": "Внутри фигурных скобок интерполяции можно писать выражения, поэтому {a + b} вычислится в 5. Ошибка — думать, что скобки выводят текст как есть.",
+      "options": [
+        {"text": "Сумма: 5", "is_correct": true},
+        {"text": "Сумма: a + b", "is_correct": false},
+        {"text": "Сумма: 23", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-03-01",
+      "difficulty": 3,
+      "topic": "Циклы и накопление",
+      "text": "Что выведет этот код?",
+      "code": "int sum = 0;\nfor (int i = 1; i <= 4; i++)\n    sum += i;\nConsole.WriteLine(sum);",
+      "explanation": "Цикл складывает 1 + 2 + 3 + 4 = 10. Ошибка — забыть, что условие i <= 4 включает четвёрку, и получить 6.",
+      "options": [
+        {"text": "4", "is_correct": false},
+        {"text": "6", "is_correct": false},
+        {"text": "10", "is_correct": true},
+        {"text": "15", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-03-02",
+      "difficulty": 3,
+      "topic": "Массивы",
+      "text": "Что выведет этот код?",
+      "code": "int[] numbers = { 3, 5, 7 };\nConsole.WriteLine(numbers[1]);",
+      "explanation": "Индексация начинается с нуля, поэтому numbers[1] — второй элемент, то есть 5. Ошибка — считать, что нумерация идёт с единицы.",
+      "options": [
+        {"text": "3", "is_correct": false},
+        {"text": "5", "is_correct": true},
+        {"text": "7", "is_correct": false},
+        {"text": "Ошибка: индекс вне массива", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-03-03",
+      "difficulty": 3,
+      "topic": "Циклы и continue",
+      "text": "Что выведет этот код?",
+      "code": "for (int i = 0; i < 5; i++)\n{\n    if (i % 2 == 0) continue;\n    Console.Write(i);\n}",
+      "explanation": "continue пропускает чётные i, поэтому печатаются только 1 и 3. Ошибка — путать continue (пропустить шаг) с break (выйти из цикла).",
+      "options": [
+        {"text": "13", "is_correct": true},
+        {"text": "024", "is_correct": false},
+        {"text": "01234", "is_correct": false},
+        {"text": "01", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-04-01",
+      "difficulty": 4,
+      "topic": "Коллекция List",
+      "text": "Что выведет этот код?",
+      "code": "var list = new List<int> { 1, 2, 3 };\nlist.Add(4);\nConsole.WriteLine(list.Count);",
+      "explanation": "Count — это количество элементов, после Add(4) их стало четыре. Ошибка — путать Count с последним индексом, который равен 3.",
+      "options": [
+        {"text": "3", "is_correct": false},
+        {"text": "4", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-04-02",
+      "difficulty": 4,
+      "topic": "foreach",
+      "text": "Что выведет этот код?",
+      "code": "int[] nums = { 1, 2, 3, 4 };\nint sum = 0;\nforeach (int n in nums)\n    sum += n;\nConsole.WriteLine(sum);",
+      "explanation": "foreach перебирает все элементы, накапливая 1 + 2 + 3 + 4 = 10. Ошибка — пытаться менять массив через переменную n: она только читает элементы.",
+      "options": [
+        {"text": "4", "is_correct": false},
+        {"text": "10", "is_correct": true},
+        {"text": "9", "is_correct": false},
+        {"text": "24", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-04-03",
+      "difficulty": 4,
+      "topic": "Строковые методы",
+      "text": "Что выведет этот код?",
+      "code": "string s = \"Привет\";\nConsole.WriteLine(s.ToUpper());",
+      "explanation": "ToUpper возвращает копию строки в верхнем регистре. Ошибка — ждать, что изменится сама s: строки неизменяемы, результат нужно присвоить.",
+      "options": [
+        {"text": "ПРИВЕТ", "is_correct": true},
+        {"text": "привет", "is_correct": false},
+        {"text": "Привет", "is_correct": false},
+        {"text": "6", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-05-01",
+      "difficulty": 5,
+      "topic": "Преобразование строк",
+      "text": "Что выведет этот код?",
+      "code": "string s = \"42\";\nint n = int.Parse(s);\nConsole.WriteLine(n + 1);",
+      "explanation": "int.Parse превращает строку в число, поэтому 42 + 1 = 43. Ошибка — забыть про преобразование и ждать конкатенацию, то есть 421.",
+      "options": [
+        {"text": "421", "is_correct": false},
+        {"text": "42", "is_correct": false},
+        {"text": "43", "is_correct": true},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-05-02",
+      "difficulty": 5,
+      "topic": "TryParse",
+      "text": "Что выведет этот код?",
+      "code": "string s = \"abc\";\nif (int.TryParse(s, out int n))\n    Console.WriteLine(n);\nelse\n    Console.WriteLine(\"не число\");",
+      "explanation": "TryParse не бросает исключение: для строки abc он возвращает false, поэтому выполняется ветка else. Ошибка — думать, что TryParse ведёт себя как Parse.",
+      "options": [
+        {"text": "0", "is_correct": false},
+        {"text": "не число", "is_correct": true},
+        {"text": "abc", "is_correct": false},
+        {"text": "Исключение FormatException", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-05-03",
+      "difficulty": 5,
+      "topic": "StringBuilder",
+      "text": "Что выведет этот код?",
+      "code": "var sb = new StringBuilder();\nsb.Append(\"a\");\nsb.Append(1);\nsb.Append(\"b\");\nConsole.WriteLine(sb.ToString());",
+      "explanation": "Append дописывает данные в конец, поэтому получается a1b, а ToString возвращает готовую строку. Ошибка — считать, что Append(1) перезаписывает содержимое.",
+      "options": [
+        {"text": "ab", "is_correct": false},
+        {"text": "1ab", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false},
+        {"text": "a1b", "is_correct": true}
+      ]
+    },
+    {
+      "external_key": "cs-06-01",
+      "difficulty": 6,
+      "topic": "Параметры out",
+      "text": "Что выведет этот код?",
+      "code": "static void Set(out int x)\n{\n    x = 10;\n}\nint a = 1;\nSet(out a);\nConsole.WriteLine(a);",
+      "explanation": "out передаёт переменную для записи, и метод обязан присвоить ей значение, поэтому a станет 10. Ошибка — думать, что out, как обычный параметр, копируется и не меняет аргумент.",
+      "options": [
+        {"text": "10", "is_correct": true},
+        {"text": "1", "is_correct": false},
+        {"text": "0", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-06-02",
+      "difficulty": 6,
+      "topic": "Параметры по умолчанию",
+      "text": "Что выведет этот код?",
+      "code": "static int Sum(int a, int b = 2)\n{\n    return a + b;\n}\nConsole.WriteLine(Sum(3));",
+      "explanation": "Если аргумент не передан, b получает значение по умолчанию 2, итого 3 + 2 = 5. Ошибка — думать, что параметр со значением по умолчанию всё равно обязателен при вызове.",
+      "options": [
+        {"text": "3", "is_correct": false},
+        {"text": "2", "is_correct": false},
+        {"text": "5", "is_correct": true},
+        {"text": "Ошибка компиляции: не хватает аргумента", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-06-03",
+      "difficulty": 6,
+      "topic": "Перегрузка методов",
+      "text": "Что выведет этот код?",
+      "code": "static void Print(int x) => Console.WriteLine(\"int\");\nstatic void Print(string x) => Console.WriteLine(\"string\");\nPrint(5);",
+      "explanation": "Компилятор выбирает перегрузку по типу аргумента: 5 — это int, поэтому вызывается Print(int). Ошибка — думать, что перегрузки различаются только именами.",
+      "options": [
+        {"text": "string", "is_correct": false},
+        {"text": "int", "is_correct": true},
+        {"text": "5", "is_correct": false},
+        {"text": "Ошибка компиляции: вызов неоднозначен", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-07-01",
+      "difficulty": 7,
+      "topic": "Классы и конструкторы",
+      "text": "Что выведет этот код?",
+      "code": "class Cat\n{\n    public string Name;\n    public Cat(string name) { Name = name; }\n}\nvar c = new Cat(\"Барсик\");\nConsole.WriteLine(c.Name);",
+      "explanation": "Конструктор вызывается при new и присваивает полю Name переданный аргумент, поэтому выводится Барсик. Ошибка — забыть, что конструктор сам заполняет поля объекта.",
+      "options": [
+        {"text": "name", "is_correct": false},
+        {"text": "null", "is_correct": false},
+        {"text": "Барсик", "is_correct": true},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-07-02",
+      "difficulty": 7,
+      "topic": "Свойства",
+      "text": "Что выведет этот код?",
+      "code": "class Temp\n{\n    private int t;\n    public int T\n    {\n        get { return t; }\n        set { t = value < 0 ? 0 : value; }\n    }\n}\nvar x = new Temp();\nx.T = -5;\nConsole.WriteLine(x.T);",
+      "explanation": "В set отрицательное значение заменяется на 0, поэтому после x.T = -5 свойство вернёт 0. Ошибка — думать, что set всегда сохраняет присвоенное значение как есть.",
+      "options": [
+        {"text": "0", "is_correct": true},
+        {"text": "-5", "is_correct": false},
+        {"text": "5", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-07-03",
+      "difficulty": 7,
+      "topic": "Наследование и override",
+      "text": "Что выведет этот код?",
+      "code": "class Animal\n{\n    public virtual string Speak() => \"...\";\n}\nclass Dog : Animal\n{\n    public override string Speak() => \"Гав\";\n}\nAnimal a = new Dog();\nConsole.WriteLine(a.Speak());",
+      "explanation": "Метод virtual переопределён в Dog, и вызов идёт по реальному типу объекта, поэтому будет Гав. Ошибка — ждать вызов Animal.Speak() из-за типа переменной.",
+      "options": [
+        {"text": "...", "is_correct": false},
+        {"text": "Гав", "is_correct": true},
+        {"text": "Animal", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-08-01",
+      "difficulty": 8,
+      "topic": "Исключения",
+      "text": "Что выведет этот код?",
+      "code": "try\n{\n    throw new Exception(\"boom\");\n}\ncatch\n{\n    Console.Write(\"A\");\n}\nfinally\n{\n    Console.Write(\"B\");\n}",
+      "explanation": "Исключение перехватывает catch, а finally выполняется в любом случае, поэтому выводится AB. Ошибка — думать, что после catch блок finally пропускается.",
+      "options": [
+        {"text": "A", "is_correct": false},
+        {"text": "B", "is_correct": false},
+        {"text": "AB", "is_correct": true},
+        {"text": "Ничего не выведет", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-08-02",
+      "difficulty": 8,
+      "topic": "Интерфейсы",
+      "text": "Что выведет этот код?",
+      "code": "interface IShape\n{\n    double Area();\n}\nclass Square : IShape\n{\n    public double Area() => 4;\n}\nIShape s = new Square();\nConsole.WriteLine(s.Area());",
+      "explanation": "Переменная типа интерфейса хранит объект Square и вызывает его реализацию Area, поэтому выводится 4. Ошибка — думать, что через интерфейс нельзя вызывать методы.",
+      "options": [
+        {"text": "Ошибка компиляции: у интерфейса нет реализации", "is_correct": false},
+        {"text": "0", "is_correct": false},
+        {"text": "Square", "is_correct": false},
+        {"text": "4", "is_correct": true}
+      ]
+    },
+    {
+      "external_key": "cs-08-03",
+      "difficulty": 8,
+      "topic": "Структуры",
+      "text": "Что выведет этот код?",
+      "code": "struct Point\n{\n    public int X;\n}\nvar a = new Point();\na.X = 5;\nvar b = a;\nb.X = 9;\nConsole.WriteLine(a.X);",
+      "explanation": "struct — значимый тип: при присваивании b = a создаётся копия, поэтому изменение b.X не влияет на a.X. Ошибка — ждать, что структура ведёт себя как класс со ссылками.",
+      "options": [
+        {"text": "9", "is_correct": false},
+        {"text": "5", "is_correct": true},
+        {"text": "0", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-09-01",
+      "difficulty": 9,
+      "topic": "LINQ",
+      "text": "Что выведет этот код?",
+      "code": "int[] nums = { 3, 1, 4, 2 };\nvar result = nums.Where(n => n > 2).OrderBy(n => n).ToArray();\nConsole.WriteLine(string.Join(\",\", result));",
+      "explanation": "Where оставляет 3 и 4, OrderBy сортирует их по возрастанию, поэтому получается 3,4. Ошибка — забыть, что LINQ не меняет исходный массив, а порядок задаёт OrderBy.",
+      "options": [
+        {"text": "3,4", "is_correct": true},
+        {"text": "3,4,2", "is_correct": false},
+        {"text": "1,2,3,4", "is_correct": false},
+        {"text": "4,3", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-09-02",
+      "difficulty": 9,
+      "topic": "Dictionary",
+      "text": "Что выведет этот код?",
+      "code": "var d = new Dictionary<string, int>();\nd[\"a\"] = 1;\nd[\"a\"] = 2;\nConsole.WriteLine(d[\"a\"] + \" \" + d.Count);",
+      "explanation": "Индексатор по существующему ключу перезаписывает значение, а не добавляет пару, поэтому значение равно 2, а Count остаётся 1. Ошибка — ждать исключения при повторной записи.",
+      "options": [
+        {"text": "1 1", "is_correct": false},
+        {"text": "2 2", "is_correct": false},
+        {"text": "2 1", "is_correct": true},
+        {"text": "Ошибка: ключ уже существует", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-09-03",
+      "difficulty": 9,
+      "topic": "Делегаты и лямбды",
+      "text": "Что выведет этот код?",
+      "code": "Func<int, int> f = x => x * 2;\nConsole.WriteLine(f(5));",
+      "explanation": "Лямбда x => x * 2 сохраняется в делегат Func и возвращает удвоенное значение, поэтому 5 даёт 10. Ошибка — думать, что лямбда выполняется сразу при объявлении.",
+      "options": [
+        {"text": "5", "is_correct": false},
+        {"text": "10", "is_correct": true},
+        {"text": "x * 2", "is_correct": false},
+        {"text": "Ошибка компиляции", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-10-01",
+      "difficulty": 10,
+      "topic": "Замыкания в цикле",
+      "text": "Что выведет этот код?",
+      "code": "var actions = new List<Action>();\nfor (int i = 0; i < 3; i++)\n    actions.Add(() => Console.Write(i));\nforeach (var a in actions)\n    a();",
+      "explanation": "Лямбды захватывают одну и ту же переменную i, и к моменту вызова она уже равна 3, поэтому печатается 333. Ошибка — думать, что на каждой итерации создаётся своя копия.",
+      "options": [
+        {"text": "012", "is_correct": false},
+        {"text": "123", "is_correct": false},
+        {"text": "000", "is_correct": false},
+        {"text": "333", "is_correct": true}
+      ]
+    },
+    {
+      "external_key": "cs-10-02",
+      "difficulty": 10,
+      "topic": "async/await",
+      "text": "Что вернёт вызов GetAsync()?",
+      "code": "async Task<int> GetAsync()\n{\n    await Task.Delay(100);\n    return 42;\n}",
+      "explanation": "Метод, объявленный как async Task, возвращает задачу, а не число: 42 станет доступно только после await. Ошибка — ждать, что вызов сразу вернёт int.",
+      "options": [
+        {"text": "int 42 сразу", "is_correct": false},
+        {"text": "Задачу Task, результат 42 появится после await", "is_correct": true},
+        {"text": "void", "is_correct": false},
+        {"text": "Ошибка компиляции: async-метод не может возвращать Task", "is_correct": false}
+      ]
+    },
+    {
+      "external_key": "cs-10-03",
+      "difficulty": 10,
+      "topic": "Boxing",
+      "text": "Что происходит при выполнении этого кода?",
+      "code": "int n = 42;\nobject boxed = n;\nint back = (int)boxed;\nConsole.WriteLine(back);",
+      "explanation": "object boxed = n упаковывает int в объект в куче, а (int)boxed распаковывает обратно, поэтому выводится 42; boxing создаёт нагрузку на сборщик мусора. Ошибка — думать, что значимый тип попадает в object без копирования.",
+      "options": [
+        {"text": "Код не компилируется: int нельзя присвоить object", "is_correct": false},
+        {"text": "Выведется \"42\" как строка", "is_correct": false},
+        {"text": "Упаковка (boxing) и распаковка (unboxing), выведется 42", "is_correct": true},
+        {"text": "n и boxed — одна и та же ячейка памяти", "is_correct": false}
+      ]
+    }
+  ]
+}
