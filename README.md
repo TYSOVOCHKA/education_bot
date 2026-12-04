@@ -106,9 +106,12 @@ uv run python -m tgbot.tools.import_questions [файл.json ...]
 git clone <репозиторий> edu-bot && cd edu-bot
 bash scripts/setup_server.sh   # проверит docker, создаст .env с паролями
 nano .env                      # BOT_TOKEN и OWNER_ID
-docker compose up -d --build
+docker compose -f docker-compose.yml -f docker-compose.server.yml up -d --build
 docker compose logs -f --tail=50 bot
 ```
+
+Второй `-f` подключает `docker-compose.server.yml`: он снимает публикацию
+портов базы и Redis, чтобы они были доступны только внутри Docker-сети.
 
 Скрипт заодно проверяет `api.telegram.org`: если с сервера он не открывается,
 бот работать не будет, и это видно сразу, а не после сборки.
