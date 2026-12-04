@@ -137,6 +137,43 @@ docker compose logs -f --tail=50 bot
 не отвечал. Если ученик заблокировал бота, ставится `bot_blocked_at` и
 напоминания прекращаются.
 
+## Если что-то не так
+
+### Бот отвечает «Бот доступен по приглашению» владельцу
+
+Значит в базе нет пользователя с твоим Telegram ID. Посмотреть, что видит процесс
+и что лежит в базе:
+
+```bash
+docker compose exec bot env | grep OWNER_ID
+docker compose exec db psql -U "$DB_USER" -d "$DB_NAME" \
+  -c "select id, telegram_id, role, status from users;"
+```
+
+Частая причина: владелец создался при первом запуске, когда в `.env` ещё стоял
+`OWNER_ID=123456789` из примера. `docker compose restart` тут не поможет —
+`env_file` читается только при создании контейнера. Нужно:
+
+```bash
+nano .env                 # верный OWNER_ID
+docker compose up -d      # пересоздаст контейнер и прочитает .env
+```
+
+При старте бот сам синхронизирует `telegram_id` владельца с `OWNER_ID`
+(в логах будет «владелец в базе обновлён»).
+
+Быстрый ручной вариант без пересборки:
+
+```bash
+docker compose exec db psql -U "$DB_USER" -d "$DB_NAME" \
+  -c "update users set telegram_id = <твой_id> where role = 'owner';"
+```
+
+### В логах «Нет связи с api.telegram.org»
+
+Сервер не видит Telegram. Проверь `curl -sS -o /dev/null -w '%{http_code}\n' https://api.telegram.org/`.
+На сервере `PROXY_URL` не нужен: там Telegram открыт напрямую.
+
 ## Что дальше
 
 Этапы 2–9 из SPEC закрыты. Осталось: `downgrade` проверить на сервере,

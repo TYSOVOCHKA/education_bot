@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -14,6 +15,8 @@ from tgbot.repositories import users as users_repo
 
 ACCESS_DENIED = "Бот доступен по приглашению"
 INVITE_TTL = timedelta(days=7)
+
+log = logging.getLogger(__name__)
 
 
 class StartKind(Enum):
@@ -30,8 +33,12 @@ class StartOutcome:
 
 
 async def bootstrap_owner(session: AsyncSession, owner_id: int) -> User:
+    current = await users_repo.get_owner(session)
+    previous_id = current.telegram_id if current is not None else None
     owner = await users_repo.ensure_owner(session, owner_id)
     await session.commit()
+    if previous_id is not None and previous_id != owner.telegram_id:
+        log.warning("владелец в базе обновлён: %s -> %s", previous_id, owner.telegram_id)
     return owner
 
 

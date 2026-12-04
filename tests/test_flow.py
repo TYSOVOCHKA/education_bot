@@ -16,7 +16,7 @@ from tgbot.db.enums import (
     UserRole,
     UserStatus,
 )
-from tgbot.db.models import Attempt, Order, Question
+from tgbot.db.models import Attempt, Order, Question, User
 from tgbot.repositories import attempts, levels, points, reviews
 from tgbot.services import admin, placement, quiz, registration
 from tgbot.services import orders as orders_service
@@ -501,6 +501,39 @@ async def test_importer_rejects_bad_question(session) -> None:
     result = await import_payload(session, payload)
     assert result.created == 0
     assert result.errors
+
+
+async def test_owner_id_synced_from_env(session) -> None:
+    from tgbot.repositories import users as users_repo
+
+    first = await users_repo.ensure_owner(session, 111)
+    await session.commit()
+    again = await users_repo.ensure_owner(session, 111)
+    assert again.id == first.id
+
+    changed = await users_repo.ensure_owner(session, 222)
+    assert changed.telegram_id == 222
+    await session.commit()
+
+    owners = await session.scalar(
+        select(func.count()).select_from(User).where(User.role == UserRole.OWNER)
+    )
+    assert owners == 1
+    assert (await users_repo.get_owner(session)).telegram_id == 222
+
+
+async def test_owner_id_conflict_reports_clearly(session) -> None:
+    from tgbot.repositories import users as users_repo
+
+    owner = await users_repo.ensure_owner(session, 111)
+    await session.commit()
+    await make_user(
+        session, role=UserRole.STUDENT, telegram_id=333, teacher_id=owner.id, label="Ученик"
+    )
+    await session.commit()
+
+    with pytest.raises(RuntimeError):
+        await users_repo.ensure_owner(session, 333)
 
 
 async def test_bank_loaded_when_database_is_empty(session) -> None:

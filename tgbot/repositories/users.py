@@ -39,10 +39,27 @@ async def get_owner(session: AsyncSession) -> User | None:
 
 
 async def ensure_owner(session: AsyncSession, owner_id: int) -> User:
-    """Владелец из OWNER_ID: при первом запуске запись создаётся."""
+    """Владелец из OWNER_ID.
+
+    `.env` — источник истины: если владелец уже есть, его telegram_id
+    синхронизируется с настройкой. Иначе после правки OWNER_ID в базе остаётся
+    старый ID, и настоящий владелец получает «Бот доступен по приглашению».
+    """
     owner = await get_owner(session)
     if owner is not None:
+        if owner.telegram_id == owner_id:
+            return owner
+        conflict = await get_by_telegram_id(session, owner_id)
+        if conflict is not None and conflict.id != owner.id:
+            raise RuntimeError(
+                f"OWNER_ID={owner_id} уже занят пользователем id={conflict.id} "
+                f"({conflict.role}). Владелец в базе — {owner.telegram_id}. "
+                "Освободи ID вручную или верни прежнее значение в .env."
+            )
+        owner.telegram_id = owner_id
+        await session.flush()
         return owner
+
     existing = await get_by_telegram_id(session, owner_id)
     if existing is not None:
         existing.role = UserRole.OWNER
