@@ -1,0 +1,14 @@
+# Локальная разработка: публикует порты базы и Redis на localhost.
+# Серверу этот файл не нужен: там docker compose up -d --build без -f.
+#
+# Запуск на ноутбуке:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db redis
+#
+# 55432 на хосте, потому что 5432 часто занят локальным Postgres.
+services:
+  db:
+    ports:
+      - "127.0.0.1:55432:5432"
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"

@@ -20,8 +20,8 @@ uv sync
 # 2. Секреты: BOT_TOKEN от @BotFather, OWNER_ID — свой Telegram ID
 cp .env.example .env        # на Windows: copy .env.example .env
 
-# 3. База и Redis
-docker compose up -d db redis
+# 3. База и Redis (локально — с публикацией портов)
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db redis
 
 # 4. Схема
 uv run alembic upgrade head
@@ -35,7 +35,8 @@ uv run python -m tgbot
 
 На Windows порт Postgres на хосте — `55432` (в `.env` уже так), потому что
 локальный `5432` бывает занят. Внутри Docker бот ходит на `db:5432`, это
-прописано в `docker-compose.yml`.
+прописано в `docker-compose.yml`. Публикация портов живёт только в
+`docker-compose.dev.yml`; на сервере она не нужна и не подключается.
 
 Прокси `PROXY_URL` нужен только дома; на сервере оставить пустым.
 
@@ -106,12 +107,16 @@ uv run python -m tgbot.tools.import_questions [файл.json ...]
 git clone <репозиторий> edu-bot && cd edu-bot
 bash scripts/setup_server.sh   # проверит docker, создаст .env с паролями
 nano .env                      # BOT_TOKEN и OWNER_ID
-docker compose -f docker-compose.yml -f docker-compose.server.yml up -d --build
+docker compose up -d --build
 docker compose logs -f --tail=50 bot
 ```
 
-Второй `-f` подключает `docker-compose.server.yml`: он снимает публикацию
-портов базы и Redis, чтобы они были доступны только внутри Docker-сети.
+Порты базы и Redis в серверной конфигурации не публикуются вообще: бот видит
+их по внутренней сети Docker. Публикация нужна только на ноутбуке и лежит в
+`docker-compose.dev.yml`.
+
+При первом запуске бот сам применяет миграции и, если банк вопросов пуст,
+загружает 70 вопросов из образа.
 
 Скрипт заодно проверяет `api.telegram.org`: если с сервера он не открывается,
 бот работать не будет, и это видно сразу, а не после сборки.

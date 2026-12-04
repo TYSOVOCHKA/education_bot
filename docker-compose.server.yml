@@ -1,7 +1,0 @@
-# Настройки для сервера: убирает публикацию портов базы и Redis.
-# Запуск: docker compose -f docker-compose.yml -f docker-compose.server.yml up -d --build
-services:
-  db:
-    ports: !reset []
-  redis:
-    ports: !reset []

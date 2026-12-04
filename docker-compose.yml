@@ -19,10 +19,8 @@ services:
       - max_connections=20
     volumes:
       - pg-data:/var/lib/postgresql/data
-    ports:
-      # Для локальной разработки. На сервере строку убрать: порт наружу не нужен.
-      # 55432 на хосте, потому что 5432 занят локальным Postgres/Windows.
-      - "127.0.0.1:55432:5432"
+    # Порты наружу не публикуются: бот ходит по внутренней сети Docker.
+    # Для локальной разработки: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db redis
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
@@ -46,8 +44,6 @@ services:
       - 32mb
       - --maxmemory-policy
       - allkeys-lru
-    ports:
-      - "127.0.0.1:6379:6379"
     mem_limit: 64m
 
   bot:

@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import suppress
+from pathlib import Path
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
@@ -19,10 +20,32 @@ from tgbot.handlers.errors import on_error
 from tgbot.middlewares.access import AccessMiddleware
 from tgbot.middlewares.db import DbSessionMiddleware
 from tgbot.middlewares.throttling import ThrottlingMiddleware
+from tgbot.repositories import questions as questions_repo
 from tgbot.scheduler import reminder_loop
 from tgbot.services import registration
+from tgbot.services.importer import import_directory
 
 log = logging.getLogger(__name__)
+
+QUESTIONS_DIR = Path(__file__).resolve().parent / "data" / "questions"
+
+
+async def ensure_questions(session) -> None:
+    """Пустая база после первого запуска: загружает банк из образа.
+
+    Импорт идёт по external_key, поэтому повторный запуск ничего не дублирует.
+    """
+    if await questions_repo.count_active(session) > 0:
+        return
+    result = await import_directory(session, QUESTIONS_DIR)
+    log.info(
+        "банк вопросов загружен: создано %s, обновлено %s, ошибок %s",
+        result.created,
+        result.updated,
+        len(result.errors),
+    )
+    for error in result.errors[:5]:
+        log.warning("импорт вопросов: %s", error)
 
 
 def build_bot(config: Config) -> Bot:
@@ -87,6 +110,9 @@ async def run() -> None:
     async with session_factory() as session:
         owner = await registration.bootstrap_owner(session, config.tg_bot.owner_id)
         log.info("владелец в базе: %s", owner.telegram_id)
+
+    async with session_factory() as session:
+        await ensure_questions(session)
 
     bot = build_bot(config)
     dp = build_dispatcher(config, session_factory, redis)

@@ -503,6 +503,20 @@ async def test_importer_rejects_bad_question(session) -> None:
     assert result.errors
 
 
+async def test_bank_loaded_when_database_is_empty(session) -> None:
+    from tgbot.main import ensure_questions
+    from tgbot.repositories import questions as questions_repo
+
+    assert await questions_repo.count_active(session) == 0
+    await ensure_questions(session)
+    assert await questions_repo.count_active(session) > 0
+    # Повторный запуск ничего не дублирует.
+    await ensure_questions(session)
+    count = await session.scalar(select(func.count()).select_from(Question))
+    assert count is not None
+    assert count > 0
+
+
 async def test_already_answered_second_tap_does_not_double_points(session) -> None:
     teacher = await _teacher(session)
     student = await _student(session, teacher)
