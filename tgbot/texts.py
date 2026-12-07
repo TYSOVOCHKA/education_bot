@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from tgbot.db.enums import Language, OrderStatus, UserRole
 from tgbot.db.models import Order, User
-from tgbot.rules.text import LETTERS, escape
+from tgbot.rules.text import LETTERS, escape, points_word
 from tgbot.services.profile import ProfileView
 from tgbot.services.quiz import AnswerOutcome, QuestionCard
 
@@ -92,7 +92,7 @@ def answer_text(outcome: AnswerOutcome) -> str:
         )
     parts = [head, f"<i>{escape(outcome.topic)}</i>", escape(outcome.explanation)]
     if outcome.points:
-        parts.append("+1 балл на счёт.")
+        parts.append(f"+{outcome.points} {points_word(outcome.points)} на счёт.")
     if outcome.streak_bonus:
         parts.append(
             f"+{outcome.streak_bonus} баллов за серию {outcome.streak_days} дней."

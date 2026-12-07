@@ -5,7 +5,7 @@ from datetime import date, datetime
 from sqlalchemy import distinct, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgbot.db.enums import AttemptKind
+from tgbot.db.enums import AttemptKind, Language
 from tgbot.db.models import Attempt, Question
 
 
@@ -152,6 +152,34 @@ async def level_window(
     )
     if since is not None:
         stmt = stmt.where(Attempt.answered_at > since)
+    rows = list(await session.scalars(stmt))
+    return sum(1 for value in rows if value), len(rows)
+
+
+async def recent_accuracy(
+    session: AsyncSession,
+    *,
+    user_id: int,
+    language: Language,
+    limit: int = 10,
+) -> tuple[int, int]:
+    """Верных/всего среди последних ежедневных ответов — для выбора сложности.
+
+    Считаем по всем сложностям, а не только по текущей: ученик, который
+    отвечает верно на простом, должен постепенно получать вопросы сложнее.
+    """
+    stmt = (
+        select(Attempt.is_correct)
+        .join(Question, Question.id == Attempt.question_id)
+        .where(
+            Attempt.user_id == user_id,
+            Attempt.kind == AttemptKind.DAILY,
+            Attempt.answered_at.is_not(None),
+            Question.language == language,
+        )
+        .order_by(Attempt.answered_at.desc())
+        .limit(limit)
+    )
     rows = list(await session.scalars(stmt))
     return sum(1 for value in rows if value), len(rows)
 

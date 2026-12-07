@@ -13,10 +13,12 @@ from tgbot.db.enums import (
 )
 from tgbot.db.models import Attempt, PlacementRun, Question, User
 from tgbot.repositories import attempts, levels, points, questions, reviews, streaks
+from tgbot.rules import selection
 from tgbot.rules.day import day_start_utc, moscow_day
 from tgbot.rules.levels import difficulty_for_level, level_title, next_level
 from tgbot.rules.limits import MAX_DAILY, MAX_REVIEW, next_free_slot
 from tgbot.rules.placement import PLACEMENT_QUESTIONS, adjust_difficulty
+from tgbot.rules.points import points_for_difficulty
 from tgbot.rules.review import advance_review, review_due_at
 from tgbot.rules.streak import StreakState, advance_streak
 from tgbot.rules.text import shuffled_order
@@ -74,15 +76,6 @@ class AnswerOutcome:
         return level_title(self.new_level)
 
 
-def _difficulty_candidates(difficulty: int) -> list[int]:
-    result = [difficulty]
-    if difficulty + 1 <= 10:
-        result.append(difficulty + 1)
-    if difficulty - 1 >= 1:
-        result.append(difficulty - 1)
-    return result
-
-
 async def card_for_attempt(session: AsyncSession, attempt: Attempt) -> QuestionCard:
     found = await questions.get_with_options(session, attempt.question_id)
     if found is None:
@@ -130,17 +123,22 @@ async def _issue(
 
 
 async def _pick_new_question(
-    session: AsyncSession, *, user_id: int, language: Language, difficulty: int
+    session: AsyncSession,
+    *,
+    user_id: int,
+    language: Language,
+    ability: selection.Ability,
 ) -> Question | None:
-    for candidate in _difficulty_candidates(difficulty):
+    """Сложности идут в порядке вероятности: сильному чаще достаётся сложнее."""
+    for difficulty in selection.shuffled_difficulties(ability):
         found = await questions.pick_unseen(
-            session, user_id=user_id, language=language, difficulty=candidate
+            session, user_id=user_id, language=language, difficulty=difficulty
         )
         if found is not None:
             return found
-    for candidate in _difficulty_candidates(difficulty):
+    for difficulty in selection.shuffled_difficulties(ability):
         found = await questions.pick_solved_long_ago(
-            session, user_id=user_id, language=language, difficulty=candidate
+            session, user_id=user_id, language=language, difficulty=difficulty
         )
         if found is not None:
             return found
@@ -195,14 +193,20 @@ async def next_card(session: AsyncSession, user: User, now: datetime) -> Questio
         await session.commit()
         return await card_for_attempt(session, attempt)
 
-    # 2. РќРѕРІС‹Рµ РІРѕРїСЂРѕСЃС‹, РїРѕРєР° РЅРµ РёСЃС‡РµСЂРїР°РЅ РґРЅРµРІРЅРѕР№ Р»РёРјРёС‚.
+    # 2. Новые вопросы, пока не исчерпан дневной лимит.
     slot = next_free_slot(daily_slots, MAX_DAILY)
     if slot is not None:
+        correct, total = await attempts.recent_accuracy(
+            session, user_id=user.id, language=language
+        )
+        ability = selection.Ability(
+            level=level_row.level, correct=correct, total=total
+        )
         question = await _pick_new_question(
             session,
             user_id=user.id,
             language=language,
-            difficulty=difficulty_for_level(level_row.level),
+            ability=ability,
         )
         if question is not None:
             attempt = await _issue(
@@ -312,18 +316,20 @@ async def answer(
         await session.commit()
         return outcome
 
-    # Р‘Р°Р»Р» Р·Р° РІРµСЂРЅС‹Р№ РѕС‚РІРµС‚: РєР»СЋС‡ РЅРµ РґР°С‘С‚ РЅР°С‡РёСЃР»РёС‚СЊ РґРІР°Р¶РґС‹ Р·Р° РѕРґРёРЅ РІРѕРїСЂРѕСЃ.
+    # Балл за верный ответ: цена зависит от сложности вопроса. Ключ не даёт
+    # начислить дважды за один вопрос, даже если он попался повторно.
     if attempt.kind is AttemptKind.DAILY and is_correct:
+        amount = points_for_difficulty(question.difficulty)
         awarded = await points.add(
             session,
             user_id=user.id,
-            amount=1,
+            amount=amount,
             reason=PointReason.ANSWER,
             idempotency_key=f"answer:{user.id}:{question.id}",
             attempt_id=attempt.id,
         )
         if awarded:
-            outcome.points = 1
+            outcome.points = amount
 
     # РџРѕРІС‚РѕСЂРµРЅРёСЏ: РЅРµРІРµСЂРЅС‹Р№ РѕС‚РІРµС‚ вЂ” СЌС‚Р°Рї 0, РІРµСЂРЅС‹Р№ вЂ” СЃР»РµРґСѓСЋС‰РёР№ СЌС‚Р°Рї.
     item = await reviews.get(session, user.id, question.id)

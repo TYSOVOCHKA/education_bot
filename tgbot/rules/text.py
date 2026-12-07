@@ -20,6 +20,15 @@ def shuffled_order(option_ids: Sequence[int], rng: random.Random | None = None) 
     return order
 
 
+def points_word(value: int) -> str:
+    """Склонение слова «балл»: 1 балл, 3 балла, 8 баллов."""
+    if value % 10 == 1 and value % 100 != 11:
+        return "балл"
+    if 2 <= value % 10 <= 4 and not 12 <= value % 100 <= 14:
+        return "балла"
+    return "баллов"
+
+
 def format_option_line(index: int, text: str) -> str:
     return f"<b>{LETTERS[index]}.</b> {escape(text)}"
 

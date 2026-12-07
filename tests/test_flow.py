@@ -132,6 +132,25 @@ async def test_answer_awards_point_once(session) -> None:
     assert item.status is ReviewStatus.ACTIVE
 
 
+async def test_hard_question_pays_more(session) -> None:
+    teacher = await _teacher(session)
+    student = await _student(session, teacher, level=8)
+    await make_question(session, key="q-hard", difficulty=8)
+    await session.commit()
+
+    card = await quiz.next_card(session, student, NOW)
+    assert card is not None
+    assert card.difficulty == 8
+
+    index = await correct_index(session, card.attempt_id)
+    outcome = await quiz.answer(
+        session, user=student, attempt_id=card.attempt_id, option_index=index, now=NOW
+    )
+    assert outcome.is_correct
+    assert outcome.points == 8
+    assert await points.balance(session, student.id) == 8
+
+
 async def test_wrong_answer_returns_to_session(session) -> None:
     teacher = await _teacher(session)
     student = await _student(session, teacher)

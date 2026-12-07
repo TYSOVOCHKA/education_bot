@@ -12,7 +12,9 @@ def build(**env: str) -> TgBot:
         patch.delenv("PROXY_URL", raising=False)
         for key, value in env.items():
             patch.setenv(key, value)
-        return TgBot()  # type: ignore[call-arg]
+        # _env_file=None: не подхватываем локальный .env, иначе тест зависит
+        # от машины разработчика (дома в PROXY_URL прописан прокси).
+        return TgBot(_env_file=None)  # type: ignore[call-arg]
 
 
 def test_proxy_without_scheme_becomes_http() -> None:
