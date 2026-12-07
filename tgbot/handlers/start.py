@@ -16,7 +16,7 @@ from tgbot.repositories import attempts, levels
 from tgbot.services import placement, registration
 from tgbot.texts import (
     ACCESS_CLOSED,
-    ACCESS_DENIED,
+    access_denied,
     greeting,
     help_text,
     language_prompt,
@@ -38,7 +38,7 @@ async def on_start(message: Message, state: FSMContext, session) -> None:
         now=datetime.now(UTC),
     )
     if outcome.kind is registration.StartKind.DENIED:
-        await message.answer(ACCESS_DENIED)
+        await message.answer(access_denied(message.from_user.id))
         return
     if outcome.kind is registration.StartKind.BLOCKED:
         await message.answer(ACCESS_CLOSED)

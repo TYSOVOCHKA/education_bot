@@ -141,32 +141,45 @@ docker compose logs -f --tail=50 bot
 
 ### Бот отвечает «Бот доступен по приглашению» владельцу
 
-Значит в базе нет пользователя с твоим Telegram ID. Посмотреть, что видит процесс
-и что лежит в базе:
+Теперь в самом отказе виден твой Telegram ID: `Бот доступен по приглашению.
+Ваш Telegram ID: 123456789`. Сравни его с тем, что видит процесс:
 
 ```bash
+cd /opt/education_bot
 docker compose exec bot env | grep OWNER_ID
-docker compose exec db psql -U "$DB_USER" -d "$DB_NAME" \
-  -c "select id, telegram_id, role, status from users;"
 ```
 
-Частая причина: владелец создался при первом запуске, когда в `.env` ещё стоял
-`OWNER_ID=123456789` из примера. `docker compose restart` тут не поможет —
-`env_file` читается только при создании контейнера. Нужно:
+Если ID в `.env` другой — поправь и **пересоздай** контейнер (не `restart`:
+`env_file` читается только при создании):
 
 ```bash
 nano .env                 # верный OWNER_ID
-docker compose up -d      # пересоздаст контейнер и прочитает .env
+docker compose up -d
+docker compose logs --tail=30 bot | grep -E 'владелец|отказ'
 ```
 
-При старте бот сам синхронизирует `telegram_id` владельца с `OWNER_ID`
-(в логах будет «владелец в базе обновлён»).
-
-Быстрый ручной вариант без пересборки:
+Если ID совпадает, а доступа нет — в базе лежит старый `telegram_id` владельца
+(так бывает, если первый запуск был с примером `OWNER_ID` из `.env.example`).
+Посмотреть и сразу поправить (подставь свой ID из ответа бота):
 
 ```bash
-docker compose exec db psql -U "$DB_USER" -d "$DB_NAME" \
-  -c "update users set telegram_id = <твой_id> where role = 'owner';"
+docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+select id, telegram_id, role, status from users order by id;
+update users set telegram_id = 123456789 where role = 'owner';
+select id, telegram_id, role from users;
+SQL
+```
+
+Перезапуск после этого не нужен: доступ проверяется на каждом сообщении.
+Бот при старте тоже синхронизирует `telegram_id` с `OWNER_ID` — в логах это
+строка «владелец в базе обновлён».
+
+Отдельная частая ловушка: **правки кода не попадают в контейнер без пересборки**.
+После `git pull` нужно `docker compose up -d --build`, иначе работает старый
+образ, даже если контейнер «Up». Проверить, что образ свежий:
+
+```bash
+docker inspect education_bot-bot-1 --format '{{.Created}}'
 ```
 
 ### В логах «Нет связи с api.telegram.org»

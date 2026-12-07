@@ -9,6 +9,16 @@ from tgbot.services.quiz import AnswerOutcome, QuestionCard
 ACCESS_DENIED = "Бот доступен по приглашению"
 ACCESS_CLOSED = "Доступ к боту закрыт."
 
+
+def access_denied(telegram_id: int) -> str:
+    """Отказ с Telegram ID человека.
+
+    Без ID владелец не понимает, почему `.env` «правильный», а доступ всё равно
+    закрыт: в базе может лежать старый ID. Теперь ответ сам показывает, с какого
+    аккаунта пришло сообщение, — остаётся сравнить с `OWNER_ID`.
+    """
+    return f"{ACCESS_DENIED}.\n\nВаш Telegram ID: <code>{telegram_id}</code>"
+
 LANGUAGE_NAMES = {Language.PYTHON: "Python", Language.CSHARP: "C#"}
 
 ORDER_STATUS_NAMES = {

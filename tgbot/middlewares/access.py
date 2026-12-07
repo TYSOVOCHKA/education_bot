@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import contextlib
+import logging
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -10,7 +11,9 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from tgbot.db.enums import UserStatus
 from tgbot.repositories import users as users_repo
-from tgbot.texts import ACCESS_CLOSED, ACCESS_DENIED
+from tgbot.texts import ACCESS_CLOSED, access_denied
+
+log = logging.getLogger(__name__)
 
 
 class AccessMiddleware(BaseMiddleware):
@@ -44,8 +47,11 @@ class AccessMiddleware(BaseMiddleware):
 
         if user is None:
             if _is_start(event):
+                # /start с валидным кодом ещё может закончиться регистрацией.
                 return await handler(event, data)
-            await _refuse(event, data, ACCESS_DENIED)
+            # В логах остаётся ID: `docker compose logs bot | grep отказ`.
+            log.info("отказ в доступе: telegram_id=%s (OWNER_ID=%s)", tg_user.id, self.owner_id)
+            await _refuse(event, data, access_denied(tg_user.id))
             return None
         if user.status is UserStatus.BLOCKED:
             await _refuse(event, data, ACCESS_CLOSED)
