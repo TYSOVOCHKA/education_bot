@@ -101,6 +101,56 @@ async def on_learn(message: Message, state: FSMContext, session, db_user) -> Non
     await show_next_question(message, session, db_user)
 
 
+@router.callback_query(F.data.startswith("assess:"))
+async def on_assessment(callback: CallbackQuery, session, db_user) -> None:
+    """Самооценка перед тестом уровня: с неё начинается сложность вопросов."""
+    try:
+        index = int(callback.data.split(":", 1)[1])
+    except (IndexError, ValueError):
+        await callback.answer("Кнопка устарела", show_alert=True)
+        return
+
+    if db_user.active_language is None:
+        await callback.answer("Сначала выбери язык", show_alert=True)
+        return
+
+    language = db_user.active_language
+    started_earlier = await placement.current_run(session, db_user.id) is not None
+    try:
+        run = await placement.start(
+            session,
+            user=db_user,
+            language=language,
+            assessment_index=index,
+            now=_now(),
+        )
+    except placement.RetakeTooEarly as error:
+        await callback.answer(
+            f"Пересдача будет доступна через {error.days_left} дн.", show_alert=True
+        )
+        return
+    except placement.PlacementError as error:
+        await callback.answer(str(error), show_alert=True)
+        return
+    except ValueError:
+        await callback.answer("Кнопка устарела", show_alert=True)
+        return
+
+    await callback.answer()
+    with contextlib.suppress(TelegramBadRequest):
+        await callback.message.edit_reply_markup(reply_markup=None)
+    if not started_earlier:
+        await callback.message.answer(texts.placement_intro(language))
+
+    card = await placement.next_card(session, user=db_user, run=run, now=_now())
+    if card is None:
+        await callback.message.answer(
+            "В банке пока нет вопросов для теста уровня. Напиши преподавателю."
+        )
+        return
+    await send_placement_card(callback.message, card)
+
+
 @router.callback_query(F.data.startswith("ans:"))
 async def on_answer(callback: CallbackQuery, session, db_user) -> None:
     try:
